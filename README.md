@@ -4,7 +4,7 @@ Shannon L. Walsh · ORCID: https://orcid.org/0009-0009-7755-0223
 
 **Analytical version 1.0.0** (December 2026). Repository: https://github.com/ShannonLWalsh/afghanistan-beyond-happiness.
 
-Companion to the working paper *Beyond Happiness: Gender Differences in Reported Happiness and Fear of Civic Participation in Afghanistan, 2014–2019, and the Limits of Cross-Survey Comparisons After 2021*. The work is exploratory and has not undergone independent peer review.
+Companion to the working paper *Beyond Happiness: Gender Differences in Reported Happiness and Fear of Civic Participation in Afghanistan, 2014–2019, and the Limits of Cross-Survey Comparisons After 2021* (DOI: https://doi.org/10.5281/zenodo.24936452). The work is exploratory and has not undergone independent peer review.
 
 ## What this repository contains
 
