@@ -1,6 +1,6 @@
 # Technical methods and evidence documentation
 
-Analytical release 1.0.0 (prepared December 2026). Frozen methodological snapshot of the working-paper supplement; not the maintained publication document. Section, table, figure and reference identifiers refer to the December 2026 editorial baseline. The live paper and publication supplement are maintained separately. Cosmetic editorial changes do not require changes to this file.
+Analytical release 1.1.0 (prepared December 2026). Frozen methodological snapshot of the working-paper supplement; not the maintained publication document. Section, table, figure and reference identifiers refer to the December 2026 editorial baseline. The live paper and publication supplement are maintained separately. Cosmetic editorial changes do not require changes to this file.
 
 ## S1. Historical analytical specification
 
@@ -152,6 +152,48 @@ Deleting the same province across years allows changes in a region's contributio
 Table S9 lists the annual report sources [2] for the primary survey period. English questionnaire wording and verification limits are documented in questionnaire_audit.csv and S1.2.
 
 **Data display:** [`table_report_sources_display.csv`](table_report_sources_display.csv).
+
+## S8. Historical missing-response and measurement-bias sensitivity
+
+### S8.1 Worst-case completion of recorded item nonresponse
+
+For each of the three political activities, we retain every positive no-intercept-weight record of known sex within each eligible wave (68,200 interviews in total, before item validity restrictions). Encode the adverse contextual indicator A as 0/1 when X26B, X26C or X26D is valid (codes 1–3; adverse = 2 or 3) and U as 0/1 when Z47 is valid (codes 1–4; unhappy = 3 or 4). Assign an invalid or missing item the set {0,1}; retain a recorded valid item unchanged even when its partner is invalid. No missing-at-random assumption is imposed. Let A⁻, A⁺, U⁻ and U⁺ denote the minimum and maximum permitted values for each record. With W(s,t) the sum of weights over all retained records of that sex and wave, the sex-specific lower and upper means of A−U are
+
+L(s,t) = Σ[i] w(i,t)[A⁻(i) − U⁺(i)] / W(s,t) (S1a).
+
+H(s,t) = Σ[i] w(i,t)[A⁺(i) − U⁻(i)] / W(s,t) (S1b).
+
+The annual lower gender contrast is L(f,t)−H(m,t), and the upper is H(f,t)−L(m,t). Equal-wave averaging of these endpoints gives sharp bounds conditional on the observed records, binary coding and fixed weights: the optimizing assignments are attainable for each contrast separately, without constraints across waves or items. These are not simultaneous bounds for a single latent variable, sampling confidence intervals or corrections for people absent from the interview frame. They also target completed item responses over the entire retained frame, rather than the joint-valid subset. A joint-valid point estimate need not in general be inside this distinct identification region.
+
+**Table S10. Sharp bounds under unrestricted missing-item completion.**
+
+| Activity | Joint-valid excess (pp) | Completed-frame bounds (pp) | Minimum annual lower (pp) | Positive annual lower |
+| --- | --- | --- | --- | --- |
+| Demonstrations | +10.80 | +7.93 to +12.20 | +6.04 | 6/6 |
+| Voting | +6.58 | +5.79 to +7.31 | +2.72 | 6/6 |
+| Public office | +8.02 | +3.14 to +10.99 | +1.03 | 6/6 |
+
+All 18 item-by-wave lower endpoints are positive; the smallest for each item is included in Table S10. We implemented direct per-record extremization and separately enumerated the permissible completions of all nine response patterns (A and U each valid negative, valid positive, or invalid). A third check uses the two observed positive-weight shares less/plus the relevant missing-response shares; all three methods agree to floating-point tolerance. Re-estimation of the 18 joint-valid annual point estimates matches inputs/paired_metrics_annual.csv. No response is imputed in the primary analysis. The code and the 36 sex-wave-item aggregate components, 18 annual regions and three period summaries are in measurement_robustness.py and measurement_robustness/. These checks are internal, not external reproduction.
+
+### S8.2 Hypothetical differential reporting and limits of DIF analysis
+
+Translated-form equivalence across sex has not been established. The political-fear items ask about distinct hypothetical activities and have not been validated as a unidimensional psychometric scale. A formal multigroup differential-item-functioning model would require defensible identifying restrictions (such as invariant anchors and a common latent construct); the archived responses alone do not identify item bias separately from genuine activity-specific differences. Rather than impose those assumptions, we quantify the sensitivity of the primary absolute contrast to a hypothetical reference response coding or reporting process on the same joint-valid records. This is not a fitted measurement model.
+
+Let e(s,j,t) = p̂*(s,j,t)−p_ref(s,j,t) be the signed prevalence shift attributed to the hypothesized reporting process, with each reference prevalence in [0,1]. Define the net bias B(t) = e(f,A,t)−e(m,A,t)−e(f,U,t)+e(m,U,t). Equal-wave averaging gives B̄, and
+
+Dref(A,1) = D̂(A,1) − B̄ (S2).
+
+A positive B̄ attenuates the observed excess; a negative B̄ increases it. If each of the four sex-by-item prevalence shifts has absolute magnitude at most ε in each wave, then |B̄| ≤ 4ε. The minimum uniform per-cell bound permitting zero period-average contrast is D̂(A,1)/4 for these positive contrasts: the explicit construction e(f,A,t)=+ε, e(m,A,t)=−ε, e(f,U,t)=−ε, e(m,U,t)=+ε in every wave achieves B̄=4ε. We verified all resulting reference prevalences stay in [0,1] at each item-specific tipping point. The construction is at the level of marginal response prevalences, not an assumed individual misclassification rate or an estimated reporting mechanism. Biases acting on only one outcome or in the same direction need not behave like this worst-direction construction.
+
+**Table S11. Hypothetical reporting-bias tipping points.**
+
+| Activity | Observed excess (pp) | Net bias to zero (pp) | Net bias to shift lower to zero (pp) | Balanced per-cell shift to zero (pp) |
+| --- | --- | --- | --- | --- |
+| Demonstrations | +10.80 | +10.80 | +7.03 | +2.70 |
+| Voting | +6.58 | +6.58 | +3.01 | +1.65 |
+| Public office | +8.02 | +8.02 | +3.11 | +2.01 |
+
+For example, net B̄ = +5 pp would leave demonstration, voting and office point contrasts of +5.80, +1.58 and +3.02 pp; at +10 pp they become +0.80, −3.42 and −1.98 pp. Equal and opposite net shifts would enlarge rather than attenuate the contrasts. The interval-shift column in Table S11 subtracts a fixed additive B̄ from both existing province-block endpoints without changing the dispersion (as if the shift were identical across deletion replicates); it does not estimate corrected variance, provide design-based inference or propagate uncertainty about the bias. The scenario grid is not a set of estimates of real reporting errors. No available validation data establish even a small upper bound on ε. The point-estimate tipping values therefore quantify fragility, not the probability that the observed differences reflect reporting bias. The item-nonresponse regions and reporting-bias scenario are separate exercises with different response populations; neither covers unobserved people, invalid weights, unverified translations or sex-matched interviewer confounding. The signed contrasts remain descriptions of the recorded response domains, not comparisons of a common latent welfare scale.
 
 ## References
 

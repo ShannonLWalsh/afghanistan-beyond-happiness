@@ -54,3 +54,8 @@ The equal-odds benchmark (`critique_check/paired_equal_odds.csv`) is generated b
 ## Working-paper bibliography
 
 The active manuscript and supplement use shared sequential reference numbers. Earlier archive documents retain their original reference numbering. Current references 14–18 correspond respectively to previous references 18, 14, 15, 16 and 17. Supplement-only reference 19 is Miller et al. (2008). Annual report links are in Table S9 and questionnaire_audit.csv.
+
+
+## Post-review historical measurement robustness (analytical v1.1.0)
+
+Original ARDA cumulative SAP Stata file [1], SHA-256 recorded in README and measurement_robustness/VALIDATION.json. Use M8, Z1, Z47, X26B/C/D, and the six archived weights in S1.1. `measurement_robustness.py` computes bounds over all positive-weight interviews holding valid answers fixed, compares direct record-level extremization with nine-pattern enumeration and marginal missing shares, and checks the 18 annual joint-valid contrasts against `inputs/paired_metrics_annual.csv`. `measurement_robustness/sex_wave_components.csv` contains only aggregated sufficient statistics. The `reporting_bias_*` tables are algebraic shifts of `inputs/paired_metrics.csv`, not observed error rates. Table 4 uses `inputs/paired_holm20.csv` and `critique_check/all_context_paired.csv`; Table 5 uses `inputs/paired_threshold_period.csv`. See S8 of the revised supplement.

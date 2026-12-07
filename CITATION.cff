@@ -2,19 +2,18 @@ cff-version: 1.2.0
 message: "If you use these materials, please cite the working paper and identify the repository version used."
 title: "Beyond Happiness: Reproducibility Materials"
 type: software
-version: "1.0.0"
-doi: "10.5281/zenodo.24936451"
+version: "1.1.0"
 repository-code: "https://github.com/ShannonLWalsh/afghanistan-beyond-happiness"
 authors:
   - family-names: Walsh
     given-names: Shannon L.
     orcid: "https://orcid.org/0009-0009-7755-0223"
 preferred-citation:
-  type: published
+  type: unpublished
   title: "Beyond Happiness: Gender Differences in Reported Happiness and Fear of Civic Participation in Afghanistan, 2014–2019, and the Limits of Cross-Survey Comparisons After 2021"
   authors:
     - family-names: Walsh
       given-names: Shannon L.
       orcid: "https://orcid.org/0009-0009-7755-0223"
   year: 2026
-  notes: "Working paper, December 2026; not peer reviewed."
+  notes: "Revised working paper, December 2026; not independently human peer reviewed."

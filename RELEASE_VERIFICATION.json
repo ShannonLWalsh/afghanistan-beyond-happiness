@@ -1,11 +1,7 @@
 {
-  "analytical_version": "1.0.0",
-  "display_and_trace_rebuild_without_manuscript": true,
-  "build_commands": [
-    "python build.py --reuse-figures",
-    "python trace_revision.py"
-  ],
-  "numerical_files_compared_to_previous_release": {
+  "analytical_version": "1.1.0",
+  "prior_projected_release_manifest_verified": 148,
+  "previous_numerical_and_archival_files": {
     "inputs/": {
       "count": 70,
       "changed": []
@@ -21,27 +17,41 @@
     "table_": {
       "count": 12,
       "changed": []
+    },
+    "archives/": {
+      "count": 2,
+      "changed": []
     }
   },
-  "claim_trace_entries": 180,
-  "computational_validation": "6/6",
-  "retained_archives_verified": {
-    "Afghanistan_final_adversarial_readiness_audit.zip": "289ff793defcdc2d43c82e60b34c24ea8dbf0870cb6cd4d625bfdd460868a658",
-    "Afghanistan_full_text_novelty_reconciliation.zip": "5fa9b625ae6659e7661afa600442dfac749af314b976a555a10c41f8d8570e58"
+  "computational_validation": "50/50",
+  "claim_trace_entries": 199,
+  "microdata_validation": {
+    "source_sha256": "5de8a677451708c4870c0c653b0d49bf09e86b9838436af7f6e7168d4b28132f",
+    "archived_n": 129834,
+    "retained_n": 68200,
+    "sex_wave_item_cells": 36,
+    "max_pattern_check_error": 4.440892098500626e-16,
+    "annual_joint_estimates_reproduced": 18,
+    "max_annual_error": 1.2351231148954867e-15,
+    "all_18_annual_lower_positive": true,
+    "three_period_regions_positive": true,
+    "balanced_cell_shifts_feasible": true,
+    "holm_counts_verified": true
   },
-  "recursive_archive_leaf_count": 263,
-  "no_live_manuscript_or_publication_supplement": false,
-  "scope": "Packaging/editorial separation and display/trace rebuild only; no new respondent-level estimation, design verification, or independent external replication.",
-  "no_main_manuscript_or_editable_publication_sources": true,
+  "aggregate_only_validation": {
+    "annual_joint_estimates_reproduced": 18,
+    "max_annual_error": 1.2351231148954867e-15,
+    "all_18_annual_lower_positive": true,
+    "three_period_regions_positive": true,
+    "balanced_cell_shifts_feasible": true,
+    "holm_counts_verified": true
+  },
   "fixed_supplement_snapshot": {
     "file": "Beyond_Happiness_Supplement.pdf",
-    "pages": 15,
-    "sha256": "44d1df397b7da34ef480e91f09e2b1cf46f902242c353d6d79153fd15544344c"
+    "pages": 17,
+    "sha256": "7716ddbbd67301606b0596aec79ffd2608ac3dfdfa4df11749e71232b589a238"
   },
-  "documentation_update": {
-    "repository_url": "https://github.com/ShannonLWalsh/afghanistan-beyond-happiness",
-    "remote_contents_verified": false,
-    "analysis_changed": false,
-    "scope": "Companion supplement and metadata only; previous analytical and display checks preserved."
-  }
+  "no_main_manuscript_or_editable_publication_sources": true,
+  "remote_repository_verified": false,
+  "scope": "New historical item-completion analysis and deterministic reporting-bias scenarios; other original numerical tables and figures unchanged. No independent external reproduction or verified survey design."
 }

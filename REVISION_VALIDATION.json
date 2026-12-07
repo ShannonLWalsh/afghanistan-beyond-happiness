@@ -40,11 +40,20 @@
     "singleton_sensitivity": true,
     "all_new_province_replicates_valid": true,
     "equal_OR_arithmetic": true,
-    "economic_Holm48_counts": true
+    "economic_Holm48_counts": true,
+    "post_sex_wave_component_identities": true,
+    "post_annual_regions_recomputed": true,
+    "post_annual_18_estimates_reproduced": true,
+    "post_period_3_estimates_reproduced": true,
+    "post_all_lower_endpoints_positive": true,
+    "post_period_region_means": true,
+    "post_balanced_bias_feasible": true,
+    "post_bias_scenario_arithmetic": true,
+    "post_multiplicity_counts": true
   },
-  "passed": 41,
-  "total": 41,
-  "trace_entries": 180,
-  "new_entries": 109,
+  "passed": 50,
+  "total": 50,
+  "trace_entries": 199,
+  "new_entries": 128,
   "scope": "Computational and provenance consistency, not independent review or confirmation of survey design."
 }

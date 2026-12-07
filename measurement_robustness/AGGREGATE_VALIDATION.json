@@ -1,0 +1,8 @@
+{
+  "annual_joint_estimates_reproduced": 18,
+  "max_annual_error": 1.2351231148954867e-15,
+  "all_18_annual_lower_positive": true,
+  "three_period_regions_positive": true,
+  "balanced_cell_shifts_feasible": true,
+  "holm_counts_verified": true
+}

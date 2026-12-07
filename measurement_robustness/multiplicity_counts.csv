@@ -1,0 +1,5 @@
+metric,civic_holm20,civic_holm48,finance_holm20,economic_holm48
+rd,3,2,1,2
+log_or,3,2,1,2
+log_pr,0,0,1,1
+cohen_h,3,2,1,2

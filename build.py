@@ -31,6 +31,25 @@ def pp(x):return f'{100*x:+.2f}'.replace('-','−')
 def ci(x,l,h):return f'{pp(x)} [{pp(l)}, {pp(h)}]'
 def pct(x):return f'{100*x:.2f}'
 def table_spec(name):
+ if name in ['postreview_holm','postreview_period','nonresponse','reporting_bias']:
+  lab={'demonstration':'Demonstrations','voting':'Voting','public_office':'Public office'}; order=['demonstration','voting','public_office']; MR=R/'measurement_robustness'
+  if name=='postreview_holm':
+   z=pd.read_csv(MR/'multiplicity_counts.csv');ml={'rd':'Percentage points','log_or':'Log odds ratio','log_pr':'Log prevalence ratio','cohen_h':'Cohen’s h'};rows=[[ml[r.metric],f'{r.civic_holm20}/3',f'{r.civic_holm48}/3',f'{r.finance_holm20}/1',f'{r.economic_holm48}/2'] for r in z.itertuples()];rows.append(['Total',f'{z.civic_holm20.sum()}/12',f'{z.civic_holm48.sum()}/12',f'{z.finance_holm20.sum()}/4',f'{z.economic_holm48.sum()}/8'])
+   return ('Table 4. Conditional multiplicity diagnostics by metric and family',['Metric','Civic: Holm20','Civic: Holm48','Finance: Holm20','Finance + jobs: Holm48'],rows,[1.55,1.05,1.05,1.12,1.48],'Numerators count positive civic or negative economic paired contrasts with conditional Holm-adjusted p < 0.05; denominators count tested contrasts. Holm20 includes finance but not jobs; Holm48 includes both. Correlated transformations are not independent findings; no verified design-based familywise control.')
+  if name=='postreview_period':
+   z=read('paired_threshold_period').query('threshold=="unhappy" and metric=="rd" and start in [2014,2015]');rows=[]
+   for item in order:
+    q=z[z.item.eq(item)].set_index('start');r=q.loc[2014];a=q.loc[2015];rows.append([lab[item],ci(r.estimate,r.lo,r.hi),ci(a.estimate,a.lo,a.hi)])
+   return ('Table 5. Paired percentage-point excesses including and excluding 2014',['Activity','2014–2019','2015–2019'],rows,[1.65,2.30,2.30],'Equal-wave estimates and province-block sensitivity intervals (pp). Joint-valid responses; neither period has verified original design variance. Values are existing period-restriction results, not new estimates.')
+  if name=='nonresponse':
+   z=pd.read_csv(MR/'nonresponse_summary.csv').set_index('item');rows=[]
+   for item in order:
+    r=z.loc[item];rows.append([lab[item],pp(r.joint_valid_estimate),f'{pp(r.lower)} to {pp(r.upper)}',pp(r.minimum_annual_lower),f'{int(r.positive_annual_lower)}/6'])
+   return ('Table S10. Sharp bounds under unrestricted missing-item completion',['Activity','Joint-valid excess (pp)','Completed-frame bounds (pp)','Minimum annual lower (pp)','Positive annual lower'],rows,[1.48,1.03,1.57,1.14,1.03],'Equal-wave bounds over the fixed positive-weight interview frame; recorded valid answers held fixed. Not sampling confidence intervals. The joint-valid estimate describes a different response population.')
+  z=pd.read_csv(MR/'reporting_bias_tipping.csv').set_index('item');rows=[]
+  for item in order:
+   r=z.loc[item];rows.append([lab[item],pp(r.estimate),pp(r.net_bias_to_zero),pp(r.net_bias_to_shift_lower_to_zero),pp(r.balanced_per_cell_shift_to_zero)])
+  return ('Table S11. Hypothetical reporting-bias tipping points',['Activity','Observed excess (pp)','Net bias to zero (pp)','Net bias to shift lower to zero (pp)','Balanced per-cell shift to zero (pp)'],rows,[1.36,1.04,1.05,1.40,1.40],'Net bias is differential across sex and outcome; a positive bias is subtracted. The lower-endpoint shift assumes unchanged province-deletion dispersion. Per-cell construction is a feasible uniform bound on four opposed prevalence shifts, not an estimated misclassification rate.')
  if name=='report_sources':
   q=pd.read_csv(R/'questionnaire_audit.csv')
   return ('Table S9. Primary annual survey reports',['Year','English questionnaire','Report (hyperlinked)'],[[str(r.year),f'{r.happiness_question}; {r.civic_fear_question}',r.source_url] for r in q.itertuples()],[.55,1.35,4.35],'Source: Asia Foundation annual reports. The translated field instruments have not been independently verified.')
@@ -149,7 +168,7 @@ def add_table(d,name):
   if header:repeat=OxmlElement('w:tblHeader');pr.append(repeat)
   for i,val in enumerate(vals):
    c=row.cells[i];c.width=Inches(widths[i]);c.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER;p=c.paragraphs[0];p.paragraph_format.space_after=Pt(1 if name=='historical' else 2.5);p.paragraph_format.space_before=Pt(1 if name=='historical' else 2.5);p.paragraph_format.line_spacing=1.0 if name=='historical' else 1.02
-   if i>0 and (name in ['historical','paired','contemporary','metrics','province'] and i>=2 or name=='sample' and i in [1,2,3] or name in ['base_rate','all_context','holm48','fixed_annual','denominators','period_sensitivity']):p.alignment=WD_ALIGN_PARAGRAPH.RIGHT
+   if i>0 and (name in ['historical','paired','contemporary','metrics','province'] and i>=2 or name=='sample' and i in [1,2,3] or name in ['base_rate','all_context','holm48','fixed_annual','denominators','period_sensitivity','postreview_holm','postreview_period','nonresponse','reporting_bias']):p.alignment=WD_ALIGN_PARAGRAPH.RIGHT
    
    if name=='report_sources' and not header and i==2:linked_run(p,str(val),label='Asia Foundation annual report (PDF)',size=9)
    else:
@@ -158,7 +177,7 @@ def add_table(d,name):
     sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'E9EFF3');c._tc.get_or_add_tcPr().append(sh)
    elif len(t.rows)%2==1:
     sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'F5F7F8');c._tc.get_or_add_tcPr().append(sh)
-  if header or vals==rows[-1] or name in ['sample','historical','metrics','contemporary','province','base_rate','all_context','holm48','fixed_annual','denominators','period_sensitivity']:
+  if header or vals==rows[-1] or name in ['sample','historical','metrics','contemporary','province','base_rate','all_context','holm48','fixed_annual','denominators','period_sensitivity','postreview_holm','postreview_period','nonresponse','reporting_bias']:
    for c in row.cells:
     for p in c.paragraphs:p.paragraph_format.keep_with_next=True
  p=d.add_paragraph(note,style='Caption');p.paragraph_format.space_after=Pt(9);p.paragraph_format.keep_together=True
@@ -166,6 +185,19 @@ def add_table(d,name):
 def add_fig(d,name):
  p=d.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_with_next=True;p.add_run().add_picture(str(F/f'{name}.png'),width=Inches(6.23))
  title,cap=fig_captions[name];p=d.add_paragraph(style='Caption');p.paragraph_format.keep_together=True;p.add_run(title+' ').bold=True;p.add_run(cap)
+
+equations={
+ 'prevalence':['p̂(s,j,t) = Σ[i ∈ V(s,j,t)] w(i,t)Y(i,j) / Σ[i ∈ V(s,j,t)] w(i,t)     (1)'],
+ 'gap':['Ĝ(j) = (1/|T(j)|) Σ[t ∈ T(j)] [p̂(f,j,t) − p̂(m,j,t)]     (2)'],
+ 'standardized':['Ĝstd(j) = (1/|T(j)|) Σ[t ∈ T(j)] Σ[c ∈ C(j,t)]', 'q(j,t,c) [p̂(f,j,t,c) − p̂(m,j,t,c)]     (3)'],
+ 'paired':['D̂(A,k) = (1/|T(A)|) Σ[t ∈ T(A)] {gₖ[p̂*(f,A,t), p̂*(m,A,t)]','− gₖ[p̂*(f,U,t), p̂*(m,U,t)]}     (4)'],
+ 'bounds':['L(s,t) = Σ[i] w(i,t)[A⁻(i) − U⁺(i)] / W(s,t),     (S1a)','H(s,t) = Σ[i] w(i,t)[A⁺(i) − U⁻(i)] / W(s,t).     (S1b)'],
+ 'bias':['Dref(A,1) = D̂(A,1) − B̄.     (S2)']}
+def add_equation(d,name):
+ p=d.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_together=True;p.paragraph_format.space_before=Pt(3);p.paragraph_format.space_after=Pt(5)
+ for i,line in enumerate(equations[name]):
+  if i:p.add_run().add_break()
+  r=p.add_run(line);r.font.name='DejaVu Serif';r.font.size=Pt(10.3)
 
 def render_doc(source,output):
  d=doc_base()
@@ -182,6 +214,7 @@ def render_doc(source,output):
    if 'Supplementary' in source.name and block=='## References':h.paragraph_format.page_break_before=True
   elif block.startswith('### '):d.add_heading(block[4:],level=2)
   elif block.startswith('{{TABLE '):add_table(d,block[8:-2])
+  elif block.startswith('{{EQ '):add_equation(d,block[5:-2])
   elif block.startswith('{{FIG '):add_fig(d,block[6:-2])
   elif block.startswith('Shannon L. Walsh | Independent Researcher | ORCID: https://orcid.org/'):
    p=d.add_paragraph();p.add_run('Shannon L. Walsh').bold=True;p.add_run(' | Independent Researcher | ');linked_run(p,'https://orcid.org/0009-0009-7755-0223',label='ORCID: 0009-0009-7755-0223');p.paragraph_format.space_after=Pt(3)
@@ -193,7 +226,7 @@ def render_doc(source,output):
    if re.match(r'^\[\d+\]',block):p.paragraph_format.left_indent=Inches(.18);p.paragraph_format.first_line_indent=Inches(-.18);p.paragraph_format.space_after=Pt(3);p.paragraph_format.line_spacing=1.04;[setattr(r.font,'size',Pt(9.5)) for r in p.runs]
  d.save(output)
 # Export the main display tables for traceability independently of the DOCX.
-for name in ['sample','historical','metrics','province','contemporary','base_rate','all_context','holm48','fixed_annual','denominators','period_sensitivity','report_sources']:
+for name in ['sample','historical','metrics','province','contemporary','base_rate','all_context','holm48','fixed_annual','denominators','period_sensitivity','report_sources','postreview_holm','postreview_period','nonresponse','reporting_bias']:
  _,h,r,_,_=table_spec(name)
  with (R/f'table_{name}_display.csv').open('w',newline='',encoding='utf-8') as f:w=csv.writer(f);w.writerow(h);w.writerows(r)
 print('Built display tables and figures (or reused supplied figures).')

@@ -2,13 +2,13 @@
 
 Shannon L. Walsh · ORCID: https://orcid.org/0009-0009-7755-0223
 
-**Analytical version 1.0.0** (December 2026). Repository: https://github.com/ShannonLWalsh/afghanistan-beyond-happiness.
+**Analytical version 1.1.0** (December 2026). Repository: https://github.com/ShannonLWalsh/afghanistan-beyond-happiness.
 
-Companion to the working paper *Beyond Happiness: Gender Differences in Reported Happiness and Fear of Civic Participation in Afghanistan, 2014–2019, and the Limits of Cross-Survey Comparisons After 2021* (DOI: https://doi.org/10.5281/zenodo.24936452). The work is exploratory and has not undergone independent peer review.
+Companion to the working paper *Beyond Happiness: Gender Differences in Reported Happiness and Fear of Civic Participation in Afghanistan, 2014–2019, and the Limits of Cross-Survey Comparisons After 2021*. The work is exploratory. The initial aiXiv version received automated review; no independent human peer review or external microdata replication has been established.
 
 ## What this repository contains
 
-The publication manuscript and editable publication sources are maintained separately. `Beyond_Happiness_Supplement.pdf` is a fixed December 2026 companion supplement for analytical version 1.0.0; it is retained for convenient scholarly reference, not as a live document requiring synchronization with cosmetic revisions. This package is designed to reproduce the **scientific analyses, tables and figures**, not the typography or latest editorial version of the paper. `METHODS_SNAPSHOT.md` is a fixed, self-contained record of the technical methods and their source references. Section/table identifiers in the claim register refer to the December 2026 editorial baseline; later cosmetic pagination or citation changes need not change the analysis release. If scientific results or methods change, issue a new version with a clear change log.
+The publication manuscript and editable publication sources are maintained separately. `Beyond_Happiness_Supplement.pdf` is a fixed December 2026 companion supplement for analytical version 1.1.0; it is retained for convenient scholarly reference, not as a live document requiring synchronization with cosmetic revisions. This package is designed to reproduce the **scientific analyses, tables and figures**, not the typography or latest editorial version of the paper. `METHODS_SNAPSHOT.md` is a fixed, self-contained record of the technical methods and their source references. Section/table identifiers in the claim register refer to the December 2026 revised editorial baseline; later cosmetic pagination or citation changes need not change the analysis release. If scientific results or methods change, issue a new version with a clear change log.
 
 - `Beyond_Happiness_Supplement.pdf`: fixed publication supplement with complete methods, supplementary tables, figures and references. The executable methods snapshot and numerical results remain the reproducibility basis.
 - `inputs/`: 70 full-precision aggregate numerical inputs and results. Some earlier exploratory tables intentionally remain frozen. `table_historical.csv`, `province_all.csv`, `paired_metrics.csv`, `paired_metrics_annual.csv` and `paired_threshold_period.csv` are the current expanded tables. `paired_summary.csv`, `paired_annual.csv`, `paired_holm16.csv`, and older overlap/model/multiplicity tables retain the earlier scope. `external_benchmarks.csv` transcribes published aggregates; the disputed 2021 public-office sex-specific values are withheld.
@@ -36,6 +36,7 @@ python civic_battery.py '/path/to/Survey of the Afghan People, 2006-2019.dta' .
 python targeted_checks.py '/path/to/Survey of the Afghan People, 2006-2019.dta'
 python critique_check/check.py '/path/to/Survey of the Afghan People, 2006-2019.dta' .
 python critique_check/equal_odds.py
+python measurement_robustness.py '/path/to/Survey of the Afghan People, 2006-2019.dta'
 python build.py
 python trace_revision.py
 ```
@@ -44,7 +45,11 @@ The first command reconstructs archived-cluster X26D marginal estimates; the sec
 
 ### Rebuild displays without respondent-level data
 
-Run `python build.py` then `python trace_revision.py` to regenerate the tables, figures, evidence register and validation checks from supplied aggregate outputs. `python build.py --reuse-figures` regenerates the display tables while leaving the supplied figure files intact. Neither command needs manuscript sources or renders publication documents. The optional `--documents` flag is for the author only, when both separately maintained Markdown sources are present in the repository root. Document generation is not needed to reproduce the analytical outputs. Figure-rendering metadata and fonts may differ between platforms; verify the released bytes against the manifest and compare numerical displays after rebuilding rather than expecting independently generated PDF/SVG metadata to be byte-identical.
+Run `python measurement_robustness.py --aggregate-only`, `python build.py` then `python trace_revision.py` to regenerate the tables, figures, evidence register and validation checks from supplied aggregate outputs. `python build.py --reuse-figures` regenerates the display tables while leaving the supplied figure files intact. Neither command needs manuscript sources or renders publication documents. The optional `--documents` flag is for the author only, when both separately maintained Markdown sources are present in the repository root. Document generation is not needed to reproduce the analytical outputs. Figure-rendering metadata and fonts may differ between platforms; verify the released bytes against the manifest and compare numerical displays after rebuilding rather than expecting independently generated PDF/SVG metadata to be byte-identical.
+
+## New post-review analyses (v1.1.0)
+
+`measurement_robustness.py` reads the verified original source and produces aggregate components, 18 annual sharp missing-item completion regions and three period summaries; no respondent-level records are exported. Direct record-level bounds, response-pattern enumeration and a missing-mass decomposition are cross-checked. The script also produces hypothetical signed reporting-bias shifts, point/lower-endpoint tipping values and a feasible four-prevalence balanced shift, plus original Holm-family counts. `--aggregate-only` recreates summaries and checks from the released aggregate components without the Stata file; it cannot independently verify the microdata extraction. New display tables correspond to main Tables 4–5 and supplement Tables S10–S11. The script does not identify DIF, validate translations, repair survey variance or address missing respondents. The fixed companion supplement and methods snapshot now correspond to v1.1.0.
 
 ## Interpretation and limitations
 
@@ -52,7 +57,7 @@ The 15 selected outcomes and paired context family are retrospective. The earlie
 
 ## Versioning and citation
 
-Cite the working paper and identify the analytical release/tag or commit used. Use a fixed release tag such as `v1.0.0` for this first analytical version. If that tag already exists, preserve it; subsequent documentation-only commits do not change the analytical version. No paper DOI is yet supplied. Correcting a typo, an ORCID or DOI line, citation formatting, or adding a link to this repository in the paper is an editorial change; it does not change the analysis release. Update `CITATION.cff` or this README if a paper URL/DOI becomes available, without regenerating the numerical materials. Any revised methods, inputs, analytical results or numerical displays should receive a new version. Publication files can be posted alongside the paper, with the analytical release linked from its data availability section. The repository supplement is an immutable reference snapshot; routine editorial changes to the main paper do not require replacing it. The checksum manifest is refreshed for this documentation-only addition; the earlier analytical verification remains valid for the unchanged inputs, code and figures.
+Cite the working paper and identify the analytical release/tag or commit used. Use a fixed release tag `v1.1.0` for this post-review analytical release. Preserve `v1.0.0` if it already exists; do not move earlier tags. The initial working-paper DOI, if registered, identifies that earlier edition; this release has no newly assigned paper DOI. Correcting a typo, an ORCID or DOI line, citation formatting, or adding a link to this repository in the paper is an editorial change; it does not change the analysis release. Update `CITATION.cff` or this README if a paper URL/DOI becomes available, without regenerating the numerical materials. Any revised methods, inputs, analytical results or numerical displays should receive a new version. Publication files can be posted alongside the paper, with the analytical release linked from its data availability section. The repository supplement is an immutable reference snapshot; routine editorial changes to the main paper do not require replacing it. The checksum manifest is refreshed for the substantive v1.1.0 addition. The previously released input tables, critique-check files and figures remain unchanged.
 
 ## Access and permissions
 

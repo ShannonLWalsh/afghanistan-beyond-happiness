@@ -75,6 +75,19 @@ add('CLAR_SINGLETON','S6.4','Alternative singleton-stratum handling','critique_c
 for row in rows:
  if row['claim_id'].startswith('BAL_OR_'): row['original_provenance']='critique_check/equal_odds.py applied to paired_base_rate.csv; original SAP microdata-derived annual aggregate proportions'
  if row['claim_id'].startswith('BAL_ECON_RAW_'): row['original_provenance']='inputs/table_historical.csv; original SAP microdata-derived equal-wave raw and common-support standardized proportions'
+# Post-review measurement robustness: new evidence selectors and unchanged-period displays.
+for item in ['demonstration','voting','public_office']:
+ for filename,claim,loc,transform,status in [
+ ('nonresponse_summary','Sharp completed-frame item nonresponse regions','Abstract; §3.3; §5.2; §6; S8.1; Table S10','Equal-wave mean of lower/upper endpoints ×100; compare original joint-valid estimate; minimum annual lower ×100.','Identification bounds conditional on retained records and weights; not sampling intervals'),
+ ('nonresponse_annual','Annual sharp completed-frame item nonresponse regions','§3.3; S8.1; Table S10','Each annual lower/upper ×100; sign count.','Identification bounds, no coverage or reporting-bias inference'),
+ ('sex_wave_components','Sex-wave sufficient statistics for item completion','S8.1–S8.2','Lower = known A share − known U share − missing U share; upper = known A share + missing A share − known U share. Women lower minus men upper, women upper minus men lower.','Original SAP microdata; weighted observed components'),
+ ('reporting_bias_tipping','Hypothetical differential reporting tipping points','§3.3; S8.2; Table S11','Net bias to zero = primary excess; shift lower endpoint to zero = existing province lower; per-cell shift = excess/4; ×100.','Hypothetical prevalence shifts; not estimated DIF'),
+ ('reporting_bias_scenarios','Hypothetical signed net reporting bias grid','S8.2','Subtract fixed bias from point and both province-block endpoints; ×100.','Hypothetical shift, no uncertainty propagation')]:
+  add('POST_'+filename+'_'+item,loc,claim,'measurement_robustness/'+filename+'.csv',f'item == "{item}"',transform,status)
+  rows[-1]['original_provenance']='measurement_robustness.py; original SAP microdata and frozen paired_metrics.csv, as applicable; direct and pattern enumeration checks'
+ add('POST_PERIOD_'+item,'§3.3; Table 5','Existing period exclusion side-by-side','inputs/paired_threshold_period.csv',f'item == "{item}" and threshold == "unhappy" and metric == "rd" and start in [2014,2015]','Estimate, lo and hi ×100.','Previously estimated conditional province-block sensitivity intervals')
+add('POST_HOLM_COUNTS','§3.3; Table 4','Conditional Holm family counts by scale and direction','measurement_robustness/multiplicity_counts.csv','all rows','Count adjusted p < .05 and required sign in each family, by metric.','Retrospective conditional tests; correlated outcomes/metrics')
+rows[-1]['original_provenance']='measurement_robustness.py; inputs/paired_holm20.csv and critique_check/all_context_paired.csv'
 new=pd.concat([old,pd.DataFrame(rows)],ignore_index=True);assert new.claim_id.is_unique
 # Refresh all machine-readable selectors, including any inherited all-row selectors whose source has expanded.
 for idx,r in new.iterrows():
@@ -107,5 +120,18 @@ checks.update({'expanded_48_tests_unique':len(cp)==48 and cp.item.nunique()==12 
 # Targeted release arithmetic only; no new inferential specifications.
 ob=pd.read_csv(R/'critique_check/paired_equal_odds.csv'); e=cp[cp.item.isin(['finances_worse','jobs_worse'])]; rr=(ob.female_unhappy/(1-ob.female_unhappy))/(ob.male_unhappy/(1-ob.male_unhappy)); q=rr*ob.male_adverse/(1-ob.male_adverse+rr*ob.male_adverse)
 checks.update({'equal_OR_arithmetic':len(ob)==18 and np.allclose(ob.expected_equal_or_gap,q-ob.male_adverse) and (ob.actual_minus_equal_or_gap>0).all(),'economic_Holm48_counts':len(e)==8 and (e.estimate<0).all() and e.groupby('item').holm_all48.apply(lambda x:int((x<.05).sum())).to_dict()=={'finances_worse':4,'jobs_worse':3}})
+# Revalidate the post-review numerical outputs from aggregate sufficient statistics.
+mr=R/'measurement_robustness'; z=pd.read_csv(mr/'sex_wave_components.csv'); an=pd.read_csv(mr/'nonresponse_annual.csv'); sm=pd.read_csv(mr/'nonresponse_summary.csv'); bt=pd.read_csv(mr/'reporting_bias_tipping.csv'); bg=pd.read_csv(mr/'reporting_bias_scenarios.csv'); hc=pd.read_csv(mr/'multiplicity_counts.csv')
+q=an.merge(a.query('metric=="rd"'),on=['year','item']); period=sm.merge(m.query('metric=="rd"'),on='item'); zt=z.merge(bt[['item','balanced_per_cell_shift_to_zero']],on='item'); sg=np.where(zt.sex.eq('women'),1,-1); ee=zt.balanced_per_cell_shift_to_zero
+zz=z.set_index(['year','item','sex']); ff=zz.xs('women',level='sex'); mm=zz.xs('men',level='sex'); an2=an.set_index(['year','item']).sort_index(); pp2=bg.merge(bt[['item','estimate','province_lo','province_hi']],on='item'); checks.update({
+ 'post_sex_wave_component_identities':len(z)==36 and np.allclose(z.lower,z.adverse_known_positive_share-z.unhappy_known_positive_share-z.unhappy_missing_share) and np.allclose(z.upper,z.adverse_known_positive_share+z.adverse_missing_share-z.unhappy_known_positive_share),
+ 'post_annual_regions_recomputed':len(an)==18 and np.allclose(an2.lower,(ff.lower-mm.upper).sort_index()) and np.allclose(an2.upper,(ff.upper-mm.lower).sort_index()),
+ 'post_annual_18_estimates_reproduced':len(q)==18 and np.max(np.abs(q.joint_valid_estimate-q.estimate))<1e-12,
+ 'post_period_3_estimates_reproduced':len(period)==3 and np.max(np.abs(period.joint_valid_estimate-period.estimate))<1e-12,
+ 'post_all_lower_endpoints_positive':(an.lower>0).all() and (sm.lower>0).all(),
+ 'post_period_region_means':np.allclose(sm.set_index('item').lower.sort_index(),an.groupby('item').lower.mean().sort_index()) and np.allclose(sm.set_index('item').upper.sort_index(),an.groupby('item').upper.mean().sort_index()),
+ 'post_balanced_bias_feasible':np.allclose(bt.balanced_per_cell_shift_to_zero*4,bt.estimate) and (zt.joint_adverse-sg*ee).between(0,1).all() and (zt.joint_unhappy+sg*ee).between(0,1).all(),
+ 'post_bias_scenario_arithmetic':np.allclose(pp2.shifted_estimate,pp2.estimate-pp2.net_bias) and np.allclose(pp2.shifted_province_lo,pp2.province_lo-pp2.net_bias) and np.allclose(pp2.shifted_province_hi,pp2.province_hi-pp2.net_bias),
+ 'post_multiplicity_counts':hc.civic_holm20.sum()==9 and hc.civic_holm48.sum()==6 and hc.finance_holm20.sum()==4 and hc.economic_holm48.sum()==7})
 checks={k:bool(v) for k,v in checks.items()};assert all(checks.values()),checks
 (R/'REVISION_VALIDATION.json').write_text(json.dumps({'checks':checks,'passed':sum(checks.values()),'total':len(checks),'trace_entries':len(new),'new_entries':len(rows),'scope':'Computational and provenance consistency, not independent review or confirmation of survey design.'},indent=2));print(len(new),len(rows),sum(checks.values()),len(checks))
