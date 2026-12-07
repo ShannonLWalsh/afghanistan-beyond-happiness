@@ -1,0 +1,35 @@
+{
+  "analytical_version": "1.0.0",
+  "display_and_trace_rebuild_without_manuscript": true,
+  "build_commands": [
+    "python build.py --reuse-figures",
+    "python trace_revision.py"
+  ],
+  "numerical_files_compared_to_previous_release": {
+    "inputs/": {
+      "count": 70,
+      "changed": []
+    },
+    "figures/": {
+      "count": 30,
+      "changed": []
+    },
+    "critique_check/": {
+      "count": 10,
+      "changed": []
+    },
+    "table_": {
+      "count": 12,
+      "changed": []
+    }
+  },
+  "claim_trace_entries": 180,
+  "computational_validation": "6/6",
+  "retained_archives_verified": {
+    "Afghanistan_final_adversarial_readiness_audit.zip": "289ff793defcdc2d43c82e60b34c24ea8dbf0870cb6cd4d625bfdd460868a658",
+    "Afghanistan_full_text_novelty_reconciliation.zip": "5fa9b625ae6659e7661afa600442dfac749af314b976a555a10c41f8d8570e58"
+  },
+  "recursive_archive_leaf_count": 263,
+  "no_live_manuscript_or_publication_supplement": true,
+  "scope": "Packaging/editorial separation and display/trace rebuild only; no new respondent-level estimation, design verification, or independent external replication."
+}

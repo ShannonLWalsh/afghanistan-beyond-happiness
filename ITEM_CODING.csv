@@ -1,0 +1,16 @@
+indicator,archive_variable,valid_codes,positive_codes,window
+happy,Z47,"1,2,3,4","1,2",2014–2019
+very_happy,Z47,"1,2,3,4",1,2014–2019
+not_at_all_happy,Z47,"1,2,3,4",4,2014–2019
+frequent_fear,X15B,"1,2,3,4,5","1,2",2014–2019
+family_victimization,X16,"1,2",1,2014–2019
+wrong_direction,X4,"1,2,3",2,2014–2019
+low_local_influence,X115,"1,2,3,4","3,4",2014–2019
+unsafe_public_expression,X71A_2,"1,2,3,4","3,4",2014–2019
+fear_voting,X26B,"1,2,3","2,3",2014–2019
+fear_demonstration,X26C,"1,2,3","2,3",2014–2019
+fear_public_office,X26D,"1,2,3","2,3",2014–2019
+fear_travel,X26F,"1,2,3","2,3",2014–2019
+finances_worse,X14A,"1,2,3",3,2015–2019
+jobs_worse,X14B,"1,2,3",3,2015–2019
+would_emigrate,Z20,"1,2",1,2015–2019
