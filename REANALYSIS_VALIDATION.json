@@ -1,0 +1,11 @@
+{
+  "raw_and_standardized_15_outcomes_reproduce": true,
+  "four_paired_rd_reproduce": true,
+  "province_count": 34,
+  "invalid_province_replicates": 0,
+  "paired_invalid": 0,
+  "fixed_support_invalid": 0,
+  "paired_annual_invalid": 0,
+  "alternative_threshold_period_invalid": 0,
+  "input_sha256": "5de8a677451708c4870c0c653b0d49bf09e86b9838436af7f6e7168d4b28132f"
+}
