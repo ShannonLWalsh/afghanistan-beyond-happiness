@@ -1,0 +1,11 @@
+# Targeted verification of the corrected-release review
+
+Run `python check.py /path/to/Survey\ of\ the\ Afghan\ People,\ 2006-2019.dta /path/to/extracted_corrected_release` (or quote the actual paths). Uses the corrected release's `design_reference.py` and `reanalysis.py`; numpy, pandas, scipy and statsmodels required. No respondent records redistributed.
+
+- all_context_paired.csv: all 12 contextual items from ITEM_CODING, jointly valid with happiness, original positive-weight frames; four metrics; equal annual weighting, five waves for finances/jobs/emigration. All 20 previously published point estimates and province-block SEs match to <1e-10. The alternative Holm family contains 48 tests, with t(33) reference and geographical sensitivity SEs; conditional exploratory diagnostic, not design-based or all-study adjustment. Emigration is not an adverse welfare outcome.
+- all_context_annual.csv: annual estimates for those same comparisons.
+- paired_base_rate.csv: annual same-response prevalences and descriptive counterfactual equal adverse-response PR (male contextual prevalence times observed unhappiness PR). This arithmetic benchmark is not a causal explanation or fraction of variance explained.
+- happiness_denominators.csv: all positive-weight respondents versus valid happiness respondents; all-response percentages treat missing as not endorsing happiness for denominator reproduction only, not as unhappy. No 2021 respondent records available.
+- happiness_period_province.csv: province-block sensitivity of equal-wave happiness gap under alternative starting years, and endpoint changes. Not verified design-based variance.
+
+The audit uses the original archive, the corrected release, and original published sources. Table S5 (Stutzman et al. 2025 supplement PDF p.37) has only period, sex and interaction terms, confirmed in `Afghan_data_analysis_synthetic.r` lines 876 and 905. UN Women Five Years On (2026), p.16 note 32, says around 44–45% of urban and rural men reported a decline; 45% is a scenario endpoint, not a pooled male estimate. These verified audit outputs are now integrated into the manuscript and Supplement S6. `archived_raw_design_sensitivity.csv` was recovered from the earlier design audit (see SOURCE_LOCATORS.md), not estimated by check.py.

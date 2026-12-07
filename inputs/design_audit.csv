@@ -1,0 +1,7 @@
+year,archive_n,selected_n,excluded_n,excluded_men,excluded_women,method1_n,randomwalk_n,mismatch_method1,selected_weight,stratum,psu,n_strata,n_nested_psu,n_m5,n_province_residence,psu_cross_province,psu_cross_stratum,m5_cross_province,max_psu_n,median_psu_n,sex_mixed_psu,female_weight_share
+2014,9271,8706,565,565,0,0,0,,W9_WGT3,strata,psu,65,964,1495,65,0,0,0,24,11.0,525,0.531400617051158
+2015,9586,8912,674,674,0,0,0,,W10_WGT3,strata,M5,65,1522,1522,65,0,0,0,6,6.0,0,0.5313254439025279
+2016,12658,11623,1035,1035,0,12658,11623,0.0,W11_WGT5,strata,psu,86,1184,2010,64,0,0,0,25,12.0,738,0.5000000000143681
+2017,10012,9086,926,926,0,10012,9086,0.0,W12_RAKEDWGT2,strata,psu,65,1239,1548,65,66,127,0,12,6.0,383,0.50000000000082
+2018,15012,13943,1069,1069,0,15012,13943,0.0,FINALWGTNOINT_W13,STRATA_W13,PSU_W13,101,1436,2395,65,0,0,0,14,12.0,959,0.5000000000000001
+2019,17812,15930,1882,1882,0,0,0,,FINALWGTNOINT_W14,STRATA_W14,PSU_W14,93,1692,2723,65,0,0,0,13,11.0,1028,0.5

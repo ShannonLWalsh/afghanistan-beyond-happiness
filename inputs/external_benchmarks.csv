@@ -1,0 +1,5 @@
+source,fieldwork,item,threshold,men_pct,women_pct,female_minus_male_pp,source_locator,qualification
+SAP 2021,2021-07-10 to 2021-08-02,voting,a lot of fear,17.8,23.7,5.9,2021 report chapter 6 section 6.2 pp118-119 Q48,Published aggregate; no microdata or common target
+SAP 2021,2021-07-10 to 2021-08-02,demonstration,a lot of fear,27.9,41.1,13.2,2021 report chapter 6 section 6.2 pp118-119 Q48,Published aggregate; no microdata or common target
+SAP 2021,2021-07-10 to 2021-08-02,public_office,a lot of fear,,,,2021 report executive summary p20; chapter 6 section 6.2 pp119–120; Appendix 3 p228 Q48(c),Sex labels conflict across passages; direction unresolved; excluded from directional comparison. See sap2021_office_conflict.csv.
+Wani et al 2025,2022-06 to 2022-09,demonstration,fear versus no fear,54.581673306772906,59.73154362416108,5.149870317388171,Annexure 1 and Table 1,Reconstructed 137/251 male and 89/149 female from percentages of total 400; six provinces and selected highly educated sample; not national or a harmonized trend

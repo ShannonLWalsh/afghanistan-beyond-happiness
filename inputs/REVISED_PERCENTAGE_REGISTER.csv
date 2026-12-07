@@ -1,0 +1,14 @@
+source,fieldwork,population,item,women_pct,men_pct,women_minus_men_pp,status,limitations,source_locator
+UNFPA 2024,2023–24,"face-to-face household; 21 provinces, seven regions",Low SHS happiness,33.1,28.7,4.4,Reported sample contrast,Modified 1–6 scale and unclear fractional thresholds; n discrepancy; no weighting/design SE,Printed p29 Fig9
+UNFPA 2024,2023–24,same sample,ASCL >=52,27.5,14.2,13.3,Reported sample contrast,n discrepancy 2800 vs 2937; rounding; severe-case nonparticipation; threshold not diagnosis,Printed p25 Fig5
+UNFPA 2024,2023–24,same sample,ADSS >=44,74.0,66.4,7.6,Reported sample contrast,No clinical anxiety diagnosis; same source limits,Printed p22 Fig1
+UNFPA 2024,2023–24,same sample,ADSS >=61,26.6,25.7,0.9,Reported sample contrast,Threshold sensitive; continuous mean unidentified,Printed p22 Fig1
+UN Women 2025 Flagship,Feb–Mar 2025,face-to-face randomized clusters; ages19–54; 1074 women/1116 men,At least somewhat hopeful (sum published categories),74.1,81.7,-7.6,Reported sample contrast,"Full categories, weights unavailable; hope not happiness",Five Years On 2026 p18 fn39
+UN Women 2025 Flagship,Feb–Mar 2025,same sample,Hopeful or very hopeful,39.6,42.9,-3.3,Reported sample contrast,Same limitations,Five Years On 2026 p18 fn39
+UN Women 2026 monitoring,Apr–May 2026,telephone mixed panel/new; 2210 women/601 men,Life worse than expected before Aug2021,65,57,8,Reported sample contrast,"Retrospective comparison, not observed change; coverage/weight unknown",Five Years On pp8–9 fn7
+UN Women 2026 monitoring,Apr–May 2026,same sample,Life better than expected before Aug2021,14,14,0,Reported sample contrast,Equal percentages not evidence of equivalent prevalence,Five Years On pp8–9 fn3/7
+UN Women 2026 monitoring,Apr–May 2026,same sample,Mental health worsened,59,44–45 by locality,14–15 illustrative,Provisional; not pooled comparison,Recall period conflict; male denominator unknown,"Five Years On p6,p8 fn4,p16 fn32"
+UN Women 2026 monitoring,Apr–May 2026,same sample,Poor mental health,~70,Not reported overall,,Withhold male overall,Employment subgroup percentages only; conditional bounds not national estimate,"Five Years On p6,fn32"
+UN Women Safety 2026,2025,population attribution ambiguous,Feels safer outside home since Aug2021,57.8,71.3,-13.5,Withhold national inference,Report p11 refers to four-province consultations; separate national survey p8,Safety report p11
+Asia Foundation final 2021,Jul–Aug 2021,published report only; no microdata,Generally happy,73.4,76.2,-2.8,Published aggregate verified; pre-takeover,"July10–Aug2; 33 provinces, four inaccessible strata; no microdata/SE; published denominator",2021 report pp38–39 and methodology appendix
+MDSA 2019,2019,adult household survey; data requested,"Quality of life, hopes and agency",,,,Potential baseline only,No sex-specific data in hand; item bridges not equivalent,"MDSA adult questionnaire I7001,I8017,I8020"

@@ -1,0 +1,14 @@
+claim,prior_overlap,disposition,locator
+Education and income relate to happiness,Amirzai Table 3; Asadi Tables 2–3; 2014 SAP,Established contextual finding,Prior work
+Insecurity correlates with happiness,Asadi Table 2; 2014 SAP,Established contextual finding,Prior work
+Income by insecurity interaction,Asadi eq 2 and section 4.4,Not our novel contribution,Prior work
+Adjusted sex difference in happiness,Asadi Table 2 Model 8; Graham 2009,Not first adjusted comparison; distinctive fixed-support estimand,results/asadi_gender_coefficients.csv
+Raw sex happiness gap,SAP annual reports,Historical reconstruction not first discovery,results/prior_table_historical.csv
+Happiness and life evaluation diverge,Graham and Chattopadhyay 2009 same survey,Established precedent; not novel,RECONCILIATION.md
+Positive self-perception alongside adversity,Graham 2009; Trani 2011,Precedent; original joint item tabulation not first conceptual claim,prior integrated archive
+Paired gender contrasts in fear of civic activity vs unhappiness,Not found in three full-text comparisons,Primary candidate original contribution,results/prior_paired_summary.csv
+Persistence of fear differences after nonparametric demographic standardization,Not found in three full-text comparisons,Primary candidate original contribution,results/prior_table_historical.csv
+Fixed-support educational attenuation of happiness gap,Not found in three full-text comparisons,Primary descriptive contribution; not causal,results/prior_fixed_support.csv
+Sex-specific association with perceived finances,Asadi income-by-fear different interaction; Amirzai pooled finance,Exploratory candidate contribution,prior integrated archive
+Gallup within-series widening,Stutzman Table S5,Existing evidence; reconstruct and qualify,results/gallup_reconciled.csv
+Aggregate ASCL score bounds and cross-survey nonidentification,Not found in compared three papers,Methodological contribution conditional on source reporting,prior integrated archive

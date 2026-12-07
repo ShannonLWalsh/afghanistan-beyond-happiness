@@ -1,0 +1,164 @@
+row,variable,model,main_coefficient,weighted_coefficient,main_z,weighted_t,coefficient_match
+2,Income level 2,1,0.015,0.015,0.208,0.296,True
+2,Income level 2,2,0.006,0.006,0.091,0.118,True
+2,Income level 2,3,0.007,0.007,0.115,0.144,True
+2,Income level 2,4,0.043,0.043,0.647,0.829,True
+2,Income level 2,5,0.053,0.053,0.819,1.024,True
+2,Income level 2,6,0.049,0.049,0.78,0.96,True
+2,Income level 2,7,0.053,0.053,0.816,1.026,True
+2,Income level 2,8,0.058,0.058,0.906,1.132,True
+3,Income level 3,1,-0.009,-0.009,-0.097,-0.19,True
+3,Income level 3,2,-0.009,-0.009,-0.113,-0.206,True
+3,Income level 3,3,0.0,0.0,0.003,0.005,True
+3,Income level 3,4,0.047,0.047,0.579,1.025,True
+3,Income level 3,5,0.055,0.055,0.696,1.189,True
+3,Income level 3,6,0.055,0.055,0.703,1.196,True
+3,Income level 3,7,0.053,0.053,0.672,1.141,True
+3,Income level 3,8,0.056,0.056,0.722,1.213,True
+4,Income level 4,1,0.223,0.223,2.462,4.994,True
+4,Income level 4,2,0.209,0.209,2.543,4.727,True
+4,Income level 4,3,0.22,0.22,2.709,4.936,True
+4,Income level 4,4,0.278,0.278,3.429,6.206,True
+4,Income level 4,5,0.263,0.263,3.356,5.88,True
+4,Income level 4,6,0.26,0.26,3.328,5.83,True
+4,Income level 4,7,0.257,0.257,3.348,5.733,True
+4,Income level 4,8,0.248,0.248,3.241,5.564,True
+5,Income level 5,1,0.479,0.479,4.838,10.1,True
+5,Income level 5,2,0.433,0.433,4.854,9.194,True
+5,Income level 5,3,0.443,0.443,4.936,9.356,True
+5,Income level 5,4,0.478,0.478,5.308,10.061,True
+5,Income level 5,5,0.443,0.443,5.048,9.327,True
+5,Income level 5,6,0.439,0.439,5.013,9.236,True
+5,Income level 5,7,0.431,0.431,5.08,9.062,True
+5,Income level 5,8,0.411,0.411,4.904,8.646,True
+6,Income level 6,1,0.635,0.635,5.921,12.253,True
+6,Income level 6,2,0.566,0.566,5.784,11.011,True
+6,Income level 6,3,0.581,0.581,5.95,11.236,True
+6,Income level 6,4,0.612,0.612,5.883,11.808,True
+6,Income level 6,5,0.559,0.559,5.475,10.79,True
+6,Income level 6,6,0.55,0.55,5.413,10.634,True
+6,Income level 6,7,0.542,0.542,5.509,10.432,True
+6,Income level 6,8,0.506,0.506,5.138,9.752,True
+7,Income level 7,1,0.672,0.672,5.489,10.098,True
+7,Income level 7,2,0.562,0.562,5.026,8.5,True
+7,Income level 7,3,0.576,0.576,5.134,8.705,True
+7,Income level 7,4,0.594,0.594,5.118,8.967,True
+7,Income level 7,5,0.523,0.523,4.625,7.891,True
+7,Income level 7,6,0.517,0.517,4.62,7.822,True
+7,Income level 7,7,0.502,0.502,4.651,7.554,True
+7,Income level 7,8,0.463,0.463,4.273,6.98,True
+8,Income level 8,1,0.984,0.984,6.657,13.813,True
+8,Income level 8,2,0.856,0.856,6.591,12.061,True
+8,Income level 8,3,0.864,0.864,6.639,12.151,True
+8,Income level 8,4,0.901,0.901,6.568,12.57,True
+8,Income level 8,5,0.819,0.819,5.981,11.402,True
+8,Income level 8,6,0.812,0.812,5.934,11.301,True
+8,Income level 8,7,0.79,0.79,5.911,10.94,True
+8,Income level 8,8,0.743,0.743,5.439,10.284,True
+9,Income level 9,1,0.679,0.679,4.294,8.1,True
+9,Income level 9,2,0.579,0.579,3.892,7.058,True
+9,Income level 9,3,0.588,0.588,3.877,7.095,True
+9,Income level 9,4,0.614,0.614,4.217,7.394,True
+9,Income level 9,5,0.542,0.542,3.843,6.551,True
+9,Income level 9,6,0.533,0.533,3.785,6.447,True
+9,Income level 9,7,0.525,0.525,3.792,6.379,True
+9,Income level 9,8,0.48,0.48,3.568,5.813,True
+10,Household financial situation,2,0.398,0.398,8.616,27.22,True
+10,Household financial situation,3,0.387,0.387,9.129,26.572,True
+10,Household financial situation,4,0.279,0.279,10.642,19.044,True
+10,Household financial situation,5,0.263,0.263,9.912,17.979,True
+10,Household financial situation,6,0.219,0.219,8.477,14.633,True
+10,Household financial situation,7,0.221,0.221,8.568,14.756,True
+10,Household financial situation,8,0.218,0.218,8.438,14.575,True
+11,Household physical condition,2,0.262,0.262,8.602,18.125,True
+11,Household physical condition,3,0.253,0.253,9.092,17.508,True
+11,Household physical condition,4,0.193,0.193,8.409,13.305,True
+11,Household physical condition,5,0.167,0.167,7.124,11.464,True
+11,Household physical condition,6,0.097,0.097,4.552,6.479,True
+11,Household physical condition,7,0.098,0.098,4.626,6.536,True
+11,Household physical condition,8,0.092,0.092,4.2,6.102,True
+12,Fear of insecurity,3,-0.355,-0.355,-5.029,-14.921,True
+12,Fear of insecurity,4,-0.292,-0.292,-5.421,-12.307,True
+12,Fear of insecurity,5,-0.285,-0.285,-5.369,-12.016,True
+12,Fear of insecurity,6,-0.278,-0.278,-5.207,-11.746,True
+12,Fear of insecurity,7,-0.272,-0.272,-5.343,-11.513,True
+12,Fear of insecurity,8,-0.27,-0.27,-5.32,-11.456,True
+13,Being a victim of violence,3,-0.196,-0.196,-4.53,-8.759,True
+13,Being a victim of violence,4,-0.167,-0.167,-4.291,-7.513,True
+13,Being a victim of violence,5,-0.167,-0.167,-4.289,-7.505,True
+13,Being a victim of violence,6,-0.166,-0.166,-4.246,-7.485,True
+13,Being a victim of violence,7,-0.168,-0.168,-4.453,-7.589,True
+13,Being a victim of violence,8,-0.172,-0.172,-4.64,-7.759,True
+14,Corruption in daily life,4,-0.137,-0.137,-1.685,-3.843,True
+14,Corruption in daily life,5,-0.142,-0.142,-1.778,-4.0,True
+14,Corruption in daily life,6,-0.139,-0.139,-1.745,-3.889,True
+14,Corruption in daily life,7,-0.15,-0.15,-1.927,-4.216,True
+14,Corruption in daily life,8,-0.156,-0.156,-1.972,-4.369,True
+15,Country direction,4,0.297,0.297,7.006,15.669,True
+15,Country direction,5,0.282,0.282,6.922,14.818,True
+15,Country direction,6,0.263,0.263,6.64,13.831,True
+15,Country direction,7,0.257,0.257,6.404,13.464,True
+15,Country direction,8,0.252,0.252,6.265,13.168,True
+16,Satisfaction with democracy,4,0.276,0.276,8.573,22.785,True
+16,Satisfaction with democracy,5,0.272,0.272,8.707,22.461,True
+16,Satisfaction with democracy,6,0.269,0.269,8.775,22.215,True
+16,Satisfaction with democracy,7,0.274,0.274,9.161,22.659,True
+16,Satisfaction with democracy,8,0.269,0.269,9.145,22.168,True
+17,Trust in government,4,0.251,0.251,7.946,21.244,True
+17,Trust in government,5,0.247,0.247,7.894,20.914,True
+17,Trust in government,6,0.242,0.242,7.889,20.5,True
+17,Trust in government,7,0.242,0.242,7.851,20.473,True
+17,Trust in government,8,0.241,0.241,7.822,20.342,True
+19,Primary education,5,0.069,0.069,2.039,2.9,True
+19,Primary education,6,0.073,0.073,2.128,3.042,True
+19,Primary education,7,0.06,0.06,1.744,2.491,True
+19,Primary education,8,0.064,0.064,1.849,2.669,True
+20,Secondary education,5,0.093,0.093,2.45,3.704,True
+20,Secondary education,6,0.092,0.092,2.406,3.641,True
+20,Secondary education,7,0.06,0.06,1.582,2.384,True
+20,Secondary education,8,0.05,0.05,1.364,1.985,True
+21,Higher education,5,0.429,0.429,9.3,13.417,True
+21,Higher education,6,0.425,0.425,9.199,13.305,True
+21,Higher education,7,0.382,0.382,9.414,11.846,True
+21,Higher education,8,0.309,0.309,8.606,9.438,True
+22,Access and quality of school,5,0.126,0.126,5.344,8.922,True
+22,Access and quality of school,6,0.09,0.09,3.78,6.363,True
+22,Access and quality of school,7,0.098,0.098,4.189,6.894,True
+22,Access and quality of school,8,0.079,0.079,3.334,5.451,True
+23,Health well-being,6,0.121,0.121,7.502,8.667,True
+23,Health well-being,7,0.119,0.119,7.31,8.509,True
+23,Health well-being,8,0.112,0.112,6.753,8.004,True
+24,Food quality,6,0.126,0.126,6.833,8.668,True
+24,Food quality,7,0.126,0.126,6.865,8.676,True
+24,Food quality,8,0.125,0.125,6.844,8.606,True
+26,Age 26–35,7,-0.09,-0.09,-3.097,-3.751,True
+26,Age 26–35,8,-0.087,-0.087,-2.979,-3.598,True
+27,Age 36–45,7,-0.123,-0.123,-2.935,-4.684,True
+27,Age 36–45,8,-0.111,-0.111,-2.671,-4.227,True
+28,Age 46–55,7,-0.122,-0.122,-2.413,-3.867,True
+28,Age 46–55,8,-0.1,-0.1,-1.97,-3.158,True
+29,Age 46–55,7,-0.078,-0.078,-1.423,-2.078,True
+29,Age 46–55,8,-0.047,-0.047,-0.84,-1.231,True
+30,Household size 1–4,7,-0.037,-0.037,-0.73,-0.767,True
+30,Household size 1–4,8,-0.038,-0.038,-0.777,-0.792,True
+31,Household size 5–8,7,0.122,0.122,2.735,3.334,True
+31,Household size 5–8,8,0.119,0.119,2.683,3.257,True
+32,Household size 9–12,7,-0.03,-0.03,-1.173,-1.572,True
+32,Household size 9–12,8,-0.033,-0.033,-1.308,-1.736,True
+34,Single = 1,7,0.508,0.508,9.19,7.881,True
+34,Single = 1,8,0.493,0.493,9.007,7.659,True
+35,Married = 1,7,0.553,0.553,8.511,9.423,True
+35,Married = 1,8,0.558,0.558,8.58,9.519,True
+37,"Gender (male = 1, female = 0)",7,0.1,0.1,1.764,4.141,True
+37,"Gender (male = 1, female = 0)",8,0.075,0.075,1.277,3.051,True
+39,Tajik,7,-0.057,-0.057,-1.177,-1.757,True
+39,Tajik,8,-0.061,-0.061,-1.286,-1.882,True
+40,Uzbek,7,-0.159,-0.159,-1.612,-2.903,True
+40,Uzbek,8,-0.156,-0.156,-1.658,-2.863,True
+41,Hazara,7,-0.32,-0.32,-2.242,-6.028,True
+41,Hazara,8,-0.324,-0.324,-2.283,-6.091,True
+42,Turkmen,7,-0.087,-0.087,-0.768,-0.976,True
+42,Turkmen,8,-0.067,-0.067,-0.621,-0.76,True
+43,Access to electricity,8,0.043,0.043,1.686,2.923,True
+44,Access to TV,8,0.111,0.111,2.344,4.951,True
+45,Access to internet,8,0.251,0.251,5.095,8.59,True
