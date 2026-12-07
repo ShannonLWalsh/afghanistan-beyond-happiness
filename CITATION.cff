@@ -3,6 +3,7 @@ message: "If you use these materials, please cite the working paper and identify
 title: "Beyond Happiness: Reproducibility Materials"
 type: software
 version: "1.0.0"
+repository-code: "https://github.com/ShannonLWalsh/afghanistan-beyond-happiness"
 authors:
   - family-names: Walsh
     given-names: Shannon L.
